@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDOCENTIA — La IA diseñada por y para docentes | AutoDocente CV</title>
+<meta name="description" content="Ahorra más de 10 horas a la semana automatizando la planificación de tus clases. Proyectos, situaciones de aprendizaje y rúbricas al instante, 100% adaptados a la normativa vigente. Creado por Ana Hernández Iranzo con asistencia IA.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--indigo:#6366f1;--violet:#8b5cf6;--orange:#f97316;--cyan:#06b6d4;--dark:#0a0f1e}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--dark);color:#fff;overflow-x:hidden}
+
+/* ── GRADIENT BG ── */
+.hero-bg{background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(99,102,241,.5) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 90% 50%,rgba(139,92,246,.3) 0%,transparent 60%),linear-gradient(180deg,#0a0f1e 0%,#0d1322 100%)}
+.section-dark{background:linear-gradient(180deg,#0a0f1e 0%,#0d1527 100%)}
+
+/* ── GLASS CARDS ── */
+.glass{background:rgba(255,255,255,.04);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);border-radius:1.5rem;transition:all .4s ease}
+.glass:hover{background:rgba(255,255,255,.07);border-color:rgba(99,102,241,.3);transform:translateY(-4px);box-shadow:0 20px 60px rgba(99,102,241,.15)}
+.glass-strong{background:rgba(255,255,255,.06);backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.1);border-radius:1.5rem}
+
+/* ── GRADIENTS ── */
+.gradient-text{background:linear-gradient(135deg,#fff 0%,#c7d2fe 40%,#a78bfa 70%,#f97316 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gradient-text-2{background:linear-gradient(135deg,#6366f1,#a78bfa,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gradient-brand{background:linear-gradient(135deg,#6366f1,#a78bfa)}
+.gradient-btn{background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 8px 32px rgba(99,102,241,.4)}
+.gradient-btn:hover{box-shadow:0 12px 40px rgba(99,102,241,.6);transform:translateY(-2px)}
+.gradient-btn-outline{background:transparent;border:1.5px solid rgba(255,255,255,.25);backdrop-filter:blur(10px)}
+.gradient-btn-outline:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
+
+/* ── GLOW EFFECTS ── */
+.glow-indigo{box-shadow:0 0 60px rgba(99,102,241,.25),0 0 120px rgba(99,102,241,.1)}
+.glow-dot{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+
+/* ── FLOATING UI CARD ── */
+.ui-float{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-16px) rotate(1deg)}}
+.ui-float-slow{animation:float2 8s ease-in-out infinite}
+@keyframes float2{0%,100%{transform:translateY(-6px)}50%{transform:translateY(6px)}}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:all .4s ease}
+nav.scrolled{background:rgba(10,15,30,.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.05)}
+
+/* ── SECTION TITLES ── */
+.section-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem;border-radius:20px;font-size:.72rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+
+/* ── FEATURE GRID ── */
+.feature-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:1.25rem;padding:1.75rem;transition:all .35s ease;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;top:-40px;right:-40px;width:100px;height:100px;border-radius:50%;opacity:0;transition:.35s ease;background:radial-gradient(circle,var(--feature-color,.3) 0%,transparent 70%)}
+.feature-card:hover{border-color:rgba(99,102,241,.35);background:rgba(99,102,241,.06);transform:translateY(-4px)}
+.feature-card:hover::before{opacity:.15}
+
+/* ── BENEFIT CHECKS ── */
+.benefit-item{display:flex;align-items:flex-start;gap:1rem;padding:1.25rem 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.benefit-item:last-child{border-bottom:none}
+.check-icon{width:2rem;height:2rem;border-radius:50%;background:linear-gradient(135deg,#10b981,#06b6d4);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.85rem;margin-top:.1rem}
+
+/* ── COUNTER ANIMATE ── */
+.counter{font-variant-numeric:tabular-nums}
+
+/* ── SCROLL PROGRESS ── */
+#scroll-bar{position:fixed;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,#6366f1,#a78bfa,#f97316);z-index:9999;transition:width .1s linear}
+
+/* ── SMOOTH REVEAL ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.4,0,.2,1)}
+.reveal.in-view{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:#0a0f1e}
+::-webkit-scrollbar-thumb{background:linear-gradient(#6366f1,#a78bfa);border-radius:3px}
+
+/* ── GRID PATTERN ── */
+.grid-bg{background-image:linear-gradient(rgba(99,102,241,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.04) 1px,transparent 1px);background-size:60px 60px}
+
+/* ── TESTIMONIAL ── */
+.testimonial{background:linear-gradient(135deg,rgba(99,102,241,.08),rgba(139,92,246,.06));border:1px solid rgba(99,102,241,.2);border-radius:1.5rem;padding:2rem}
+.quote-mark{font-size:4rem;line-height:1;color:rgba(99,102,241,.3);font-family:Georgia,serif;margin-bottom:.5rem}
+
+/* ── STATS GLOW ── */
+.stat-card{background:linear-gradient(135deg,rgba(99,102,241,.1),rgba(139,92,246,.06));border:1px solid rgba(99,102,241,.2);border-radius:1.25rem;padding:2rem;text-align:center;transition:.3s}
+.stat-card:hover{background:linear-gradient(135deg,rgba(99,102,241,.18),rgba(139,92,246,.12));transform:translateY(-2px)}
+
+/* ── PULSE RING ── */
+.pulse-ring{animation:pulse-glow 3s ease-in-out infinite}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 20px rgba(99,102,241,.3)}50%{box-shadow:0 0 40px rgba(99,102,241,.6),0 0 80px rgba(99,102,241,.2)}}
+</style>
+</head>
+<body>
+<div id="scroll-bar"></div>
+
+<!-- ═══════════════════════════════════
+     NAV
+═══════════════════════════════════ -->
+<nav id="navbar" class="py-4 px-6 md:px-16">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl gradient-brand flex items-center justify-center text-white font-black text-sm shadow-lg">E</div>
+      <div>
+        <div class="font-black text-lg tracking-tight">EDOCENTIA</div>
+        <div class="text-xs text-indigo-300 -mt-0.5 font-medium">by AutoDocente CV</div>
+      </div>
+    </div>
+    <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
+      <a href="#funcionalidades" class="hover:text-white transition-colors">Funcionalidades</a>
+      <a href="#beneficios" class="hover:text-white transition-colors">Beneficios</a>
+      <a href="#centros" class="hover:text-white transition-colors">Centros</a>
+      <a href="#testimonios" class="hover:text-white transition-colors">Testimonios</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="app-ia.html" class="gradient-btn text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-all inline-flex items-center gap-2 cursor-pointer">
+        <i class="fas fa-rocket text-yellow-300"></i> Entrar a la App
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════
+     HERO
+═══════════════════════════════════ -->
+<section class="hero-bg min-h-screen flex items-center pt-24 pb-16 px-6 md:px-16 relative overflow-hidden grid-bg" id="inicio">
+  <!-- Glow blobs -->
+  <div class="glow-dot w-96 h-96 bg-indigo-600/30 top-10 left-10"></div>
+  <div class="glow-dot w-72 h-72 bg-violet-600/25 top-1/3 right-0"></div>
+  <div class="glow-dot w-64 h-64 bg-orange-500/15 bottom-20 left-1/3"></div>
+
+  <div class="max-w-7xl mx-auto w-full relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <!-- LEFT CONTENT -->
+      <div class="reveal">
+        <!-- BADGE -->
+        <div class="section-badge bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 mb-6">
+          <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+          🌐 EDOCENTIA · AutoDocente CV
+        </div>
+
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-[1.05] mb-4">
+          <span class="gradient-text">La Inteligencia Artificial</span><br>
+          <span class="text-white">diseñada por y para</span><br>
+          <span class="text-white">docentes.</span>
+        </h1>
+
+        <p class="text-lg text-slate-300 leading-relaxed mb-2 max-w-lg">
+          Ahorra más de <strong class="text-white">10 horas a la semana</strong> automatizando la planificación de tus clases. Crea proyectos, situaciones de aprendizaje y rúbricas al instante, 100% adaptados a la normativa vigente.
+        </p>
+
+        <!-- CRÉDITOS -->
+        <p class="text-sm text-indigo-300 font-semibold mb-8 flex items-center gap-2">
+          <i class="fas fa-star text-yellow-400 text-xs"></i>
+          Creado por Ana Hernández Iranzo con asistencia IA
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap gap-3 mb-8">
+          <a href="app-ia.html" class="gradient-btn text-white font-extrabold px-8 py-4 rounded-2xl text-base transition-all inline-flex items-center gap-2 cursor-pointer">
+            <i class="fas fa-rocket text-yellow-300"></i> PRUÉBALO GRATIS
+          </a>
+          <a href="#cómo-funciona" class="gradient-btn-outline text-white font-bold px-8 py-4 rounded-2xl text-base transition-all inline-flex items-center gap-2 cursor-pointer">
+            <i class="fas fa-play-circle text-indigo-300"></i> Ver cómo funciona
+          </a>
+        </div>
+
+        <!-- MICRO TRUST -->
+        <div class="flex flex-wrap items-center gap-4 text-xs text-slate-400">
+          <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-emerald-400"></i> Optimizado por expertos en didáctica</span>
+          <span class="text-slate-600">·</span>
+          <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-emerald-400"></i> Compatible con Infantil, Primaria, Secundaria y FP</span>
+        </div>
+
+        <!-- TRUST LOGOS -->
+        <div class="flex flex-wrap items-center gap-3 mt-6">
+          <span class="glass-strong px-3 py-1.5 text-xs text-slate-300 font-semibold rounded-full">🇪🇸 LOMLOE 2022</span>
+          <span class="glass-strong px-3 py-1.5 text-xs text-slate-300 font-semibold rounded-full">📜 Decreto 107/2022 CV</span>
+          <span class="glass-strong px-3 py-1.5 text-xs text-slate-300 font-semibold rounded-full">🔒 RGPD</span>
+          <span class="glass-strong px-3 py-1.5 text-xs text-slate-300 font-semibold rounded-full">🌐 UNESCO IA</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: FLOATING UI -->
+      <div class="relative flex justify-center items-center">
+        <!-- MAIN IMAGE -->
+        <div class="relative w-full max-w-md mx-auto">
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl glow-indigo border border-indigo-500/20">
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1200&auto=format&fit=crop" 
+                 alt="Docente usando IA en el aula" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-indigo-900/60 via-transparent to-transparent"></div>
+          </div>
+        </div>
+
+        <!-- FLOATING CARD 1: Stats -->
+        <div class="hidden md:block absolute -left-8 top-8 glass p-4 rounded-2xl ui-float-slow w-44 pulse-ring">
+          <div class="text-xs text-slate-400 mb-1">⏱ Tiempo ahorrado</div>
+          <div class="text-2xl font-black text-white">+10h</div>
+          <div class="text-xs text-emerald-400 font-semibold mt-0.5">▲ por semana</div>
+        </div>
+
+        <!-- FLOATING CARD 2: AI generating -->
+        <div class="hidden md:block absolute -right-6 top-1/4 glass p-4 rounded-2xl ui-float w-52">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+            <span class="text-xs font-bold text-slate-300">IA generando...</span>
+          </div>
+          <div class="text-xs text-slate-400 space-y-1">
+            <div class="bg-indigo-500/20 rounded-lg px-2 py-1 text-indigo-300">✅ Rúbrica creada</div>
+            <div class="bg-indigo-500/20 rounded-lg px-2 py-1 text-indigo-300">✅ SA diseñada</div>
+            <div class="bg-violet-500/20 rounded-lg px-2 py-1 text-violet-300 animate-pulse">⚡ Programación...</div>
+          </div>
+        </div>
+
+        <!-- FLOATING CARD 3: Compatibility -->
+        <div class="hidden md:block absolute -left-4 bottom-8 glass p-3 rounded-2xl ui-float-slow w-40">
+          <div class="text-xs text-slate-400 mb-2 font-semibold">Compatible con</div>
+          <div class="space-y-1 text-xs">
+            <div class="flex items-center gap-1 text-slate-200"><span>💚</span> ChatGPT</div>
+            <div class="flex items-center gap-1 text-slate-200"><span>🟠</span> Claude</div>
+            <div class="flex items-center gap-1 text-slate-200"><span>🔵</span> Gemini</div>
+          </div>
+        </div>
+
+        <!-- FLOATING CARD 4: Counter -->
+        <div class="hidden md:block absolute right-0 bottom-6 glass p-3 rounded-xl ui-float text-center w-32">
+          <div class="text-2xl font-black gradient-text-2">40+</div>
+          <div class="text-xs text-slate-400 font-semibold">tareas automatizadas</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- STATS STRIP -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 reveal reveal-delay-2">
+      <div class="stat-card">
+        <div class="text-3xl font-black gradient-text-2 mb-1">10h+</div>
+        <div class="text-sm text-slate-400">ahorradas / semana</div>
+      </div>
+      <div class="stat-card">
+        <div class="text-3xl font-black gradient-text-2 mb-1">40+</div>
+        <div class="text-sm text-slate-400">tareas automatizadas</div>
+      </div>
+      <div class="stat-card">
+        <div class="text-3xl font-black gradient-text-2 mb-1">3</div>
+        <div class="text-sm text-slate-400">IAs compatibles</div>
+      </div>
+      <div class="stat-card">
+        <div class="text-3xl font-black gradient-text-2 mb-1">100%</div>
+        <div class="text-sm text-slate-400">normativa CV actualizada</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     HOW IT WORKS
+═══════════════════════════════════ -->
+<section id="cómo-funciona" class="section-dark py-20 px-6 md:px-16">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center reveal mb-14">
+      <div class="section-badge bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 mb-4 mx-auto inline-flex">
+        <i class="fas fa-play-circle"></i> Así de fácil
+      </div>
+      <h2 class="text-3xl md:text-4xl font-black mb-3">3 pasos. Resultado inmediato.</h2>
+      <p class="text-slate-400 max-w-xl mx-auto">Sin copiar prompts. Sin perder tiempo. Rellena los campos y tu IA genera el material perfectamente contextualizado.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass p-8 text-center reveal reveal-delay-1">
+        <div class="w-16 h-16 rounded-2xl gradient-brand flex items-center justify-center text-3xl mx-auto mb-5 shadow-lg">🎯</div>
+        <div class="text-4xl font-black text-indigo-300 mb-2">01</div>
+        <h3 class="text-xl font-bold mb-3">Elige tu tarea</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Selecciona entre más de 40 categorías: programaciones, rúbricas, SA, feedback, gamificación, apps HTML, canciones...</p>
+      </div>
+      <div class="glass p-8 text-center reveal reveal-delay-2">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-700 flex items-center justify-center text-3xl mx-auto mb-5 shadow-lg">✍️</div>
+        <div class="text-4xl font-black text-violet-300 mb-2">02</div>
+        <h3 class="text-xl font-bold mb-3">Rellena los campos</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Materia, curso, objetivos, metodología... Los formularios inteligentes construyen el prompt perfecto por ti.</p>
+      </div>
+      <div class="glass p-8 text-center reveal reveal-delay-3">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-pink-600 flex items-center justify-center text-3xl mx-auto mb-5 shadow-lg">🚀</div>
+        <div class="text-4xl font-black text-orange-300 mb-2">03</div>
+        <h3 class="text-xl font-bold mb-3">Obtén el resultado</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Tu IA preferida recibe el prompt y genera el material al instante. Sin copiar. Sin pegar. Listo para usar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     FUNCIONALIDADES
+═══════════════════════════════════ -->
+<section id="funcionalidades" class="py-20 px-6 md:px-16 relative overflow-hidden" style="background:linear-gradient(180deg,#0d1527 0%,#0a0f1e 100%)">
+  <div class="glow-dot w-80 h-80 bg-indigo-600/20 top-0 right-0 opacity-50"></div>
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="text-center reveal mb-14">
+      <div class="section-badge bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 mb-4 mx-auto inline-flex">
+        <i class="fas fa-magic"></i> Funcionalidades
+      </div>
+      <h2 class="text-3xl md:text-4xl font-black mb-3">¿Qué puedes crear con EDOCENTIA<br><span class="gradient-text">en cuestión de segundos?</span></h2>
+      <p class="text-slate-400 max-w-2xl mx-auto leading-relaxed">Tu "ventanilla única" para resolver todas tus necesidades de planificación didáctica en un solo lugar.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="feature-card reveal reveal-delay-1" style="--feature-color:rgba(99,102,241">
+        <div class="text-4xl mb-4">🚀</div>
+        <h3 class="text-lg font-bold mb-2 text-white">Proyectos Curriculares</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Diseña proyectos innovadores y atractivos para tus alumnos, desarrollados al detalle y de estricto acuerdo con la ley estatal.</p>
+        <div class="mt-4 flex flex-wrap gap-1">
+          <span class="px-2 py-0.5 bg-indigo-500/15 text-indigo-300 rounded-full text-xs font-semibold">LOMLOE</span>
+          <span class="px-2 py-0.5 bg-indigo-500/15 text-indigo-300 rounded-full text-xs font-semibold">ABP</span>
+          <span class="px-2 py-0.5 bg-indigo-500/15 text-indigo-300 rounded-full text-xs font-semibold">Competencias</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="text-4xl mb-4">🧠</div>
+        <h3 class="text-lg font-bold mb-2 text-white">Situaciones de Aprendizaje</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Genera propuestas interdisciplinares con enfoque competencial. Integración automática de indicadores ODS, DUA y perspectiva multilingüística.</p>
+        <div class="mt-4 flex flex-wrap gap-1">
+          <span class="px-2 py-0.5 bg-violet-500/15 text-violet-300 rounded-full text-xs font-semibold">DUA</span>
+          <span class="px-2 py-0.5 bg-violet-500/15 text-violet-300 rounded-full text-xs font-semibold">ODS</span>
+          <span class="px-2 py-0.5 bg-violet-500/15 text-violet-300 rounded-full text-xs font-semibold">Interdisciplinar</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="text-4xl mb-4">📊</div>
+        <h3 class="text-lg font-bold mb-2 text-white">Rúbricas Personalizadas</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Produce al instante marcos de evaluación competencial adaptables a la diversidad de tu aula. Analíticas, holísticas, co y autoevaluación.</p>
+        <div class="mt-4 flex flex-wrap gap-1">
+          <span class="px-2 py-0.5 bg-yellow-500/15 text-yellow-300 rounded-full text-xs font-semibold">Analítica</span>
+          <span class="px-2 py-0.5 bg-yellow-500/15 text-yellow-300 rounded-full text-xs font-semibold">Holística</span>
+          <span class="px-2 py-0.5 bg-yellow-500/15 text-yellow-300 rounded-full text-xs font-semibold">Coevaluación</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="text-4xl mb-4">📝</div>
+        <h3 class="text-lg font-bold mb-2 text-white">Sesiones de Clase Detalladas</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Planifica tu día a día. Desarrolla sesiones individuales con objetivos, actividades paso a paso y metodologías de evaluación.</p>
+        <div class="mt-4 flex flex-wrap gap-1">
+          <span class="px-2 py-0.5 bg-emerald-500/15 text-emerald-300 rounded-full text-xs font-semibold">Objetivos</span>
+          <span class="px-2 py-0.5 bg-emerald-500/15 text-emerald-300 rounded-full text-xs font-semibold">Secuenciación</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="text-4xl mb-4">🎵</div>
+        <h3 class="text-lg font-bold mb-2 text-white">Canciones Educativas</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Convierte el temario en canciones mnemotécnicas. Pop, rap, reggaetón... El contenido curricular que tu alumnado memorizará cantando.</p>
+        <div class="mt-4 flex flex-wrap gap-1">
+          <span class="px-2 py-0.5 bg-pink-500/15 text-pink-300 rounded-full text-xs font-semibold">Mnemotécnica</span>
+          <span class="px-2 py-0.5 bg-pink-500/15 text-pink-300 rounded-full text-xs font-semibold">Todos los estilos</span>
+        </div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="text-4xl mb-4">💻</div>
+        <h3 class="text-lg font-bold mb-2 text-white">Apps HTML Interactivas</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Crea quizzes, flashcards, escape rooms, juegos y unidades completas listas para subir a Aules. Vibe Coding sin saber programar.</p>
+        <div class="mt-4 flex flex-wrap gap-1">
+          <span class="px-2 py-0.5 bg-cyan-500/15 text-cyan-300 rounded-full text-xs font-semibold">Aules</span>
+          <span class="px-2 py-0.5 bg-cyan-500/15 text-cyan-300 rounded-full text-xs font-semibold">HTML listo</span>
+          <span class="px-2 py-0.5 bg-cyan-500/15 text-cyan-300 rounded-full text-xs font-semibold">Vibe Coding</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA SMALL -->
+    <div class="text-center mt-10 reveal">
+      <a href="app-ia.html" class="gradient-btn text-white font-extrabold px-10 py-4 rounded-2xl text-base transition-all inline-flex items-center gap-2 cursor-pointer">
+        <i class="fas fa-magic text-yellow-300"></i> Explorar todas las funcionalidades
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     BENEFICIOS DOCENTE
+═══════════════════════════════════ -->
+<section id="beneficios" class="section-dark py-20 px-6 md:px-16">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Image side -->
+      <div class="reveal order-2 lg:order-1">
+        <div class="relative">
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-indigo-500/20">
+            <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?q=80&w=1200&auto=format&fit=crop" 
+                 alt="Profesora trabajando relajada en su escritorio" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-indigo-900/50 to-transparent"></div>
+          </div>
+          <!-- Badge overlay -->
+          <div class="absolute -bottom-5 -right-5 glass p-5 rounded-2xl text-center w-44 ui-float">
+            <div class="text-4xl font-black gradient-text-2 leading-none">10h</div>
+            <div class="text-sm text-slate-300 font-semibold mt-1">ahorradas / semana</div>
+            <div class="text-xs text-emerald-400 font-bold mt-0.5">▲ en media global</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content side -->
+      <div class="reveal reveal-delay-1 order-1 lg:order-2">
+        <div class="section-badge bg-orange-500/15 border border-orange-500/30 text-orange-300 mb-5 inline-flex">
+          <i class="fas fa-heart"></i> Beneficios para ti
+        </div>
+        <h2 class="text-3xl md:text-4xl font-black mb-2">¿Por qué EDOCENTIA<br><span class="gradient-text">transformará tu forma de enseñar?</span></h2>
+        <p class="text-slate-400 mb-6 text-sm">Creado por Ana Hernández Iranzo con asistencia IA</p>
+
+        <div class="space-y-0">
+          <div class="benefit-item">
+            <div class="check-icon">✅</div>
+            <div>
+              <div class="font-bold text-white mb-0.5">Adiós al caos, hola organización</div>
+              <div class="text-sm text-slate-400 leading-relaxed">Todo el contenido nace estructurado y ordenado, cumpliendo siempre con los formatos exigidos por la ley educativa (LOMLOE, decretos CV).</div>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="check-icon">⏳</div>
+            <div>
+              <div class="font-bold text-white mb-0.5">Recupera tu tiempo libre</div>
+              <div class="text-sm text-slate-400 leading-relaxed">Deja de perder horas buscando en Google para preparar una clase. La IA de EDOCENTIA lo hace por ti al momento.</div>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="check-icon">📚</div>
+            <div>
+              <div class="font-bold text-white mb-0.5">Independencia editorial</div>
+              <div class="text-sm text-slate-400 leading-relaxed">Libérate de la rigidez de las editoriales tradicionales. Crea, edita y actualiza tus propios contenidos de forma flexible y gratuita.</div>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="check-icon">🎯</div>
+            <div>
+              <div class="font-bold text-white mb-0.5">Aprendizaje verdaderamente inclusivo</div>
+              <div class="text-sm text-slate-400 leading-relaxed">Herramientas para adaptar materiales y ofrecer atención real a la diversidad y a las Necesidades Educativas Especiales.</div>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="check-icon">🔒</div>
+            <div>
+              <div class="font-bold text-white mb-0.5">Rigor y calidad garantizados</div>
+              <div class="text-sm text-slate-400 leading-relaxed">A diferencia de IAs genéricas, EDOCENTIA está construida por docentes, para docentes, garantizando coherencia pedagógica y normativa.</div>
+            </div>
+          </div>
+        </div>
+
+        <a href="app-ia.html" class="mt-6 gradient-btn text-white font-bold px-8 py-3.5 rounded-xl text-sm transition-all inline-flex items-center gap-2 cursor-pointer">
+          <i class="fas fa-rocket text-yellow-300"></i> Comienza ahora — es gratis
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     BENEFICIOS CENTRO EDUCATIVO (BANNER)
+═══════════════════════════════════ -->
+<section id="centros" class="py-20 px-6 md:px-16" style="background:linear-gradient(135deg,#1e1b4b 0%,#312e81 40%,#1e1b4b 100%)">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center reveal mb-12">
+      <div class="section-badge bg-white/10 border border-white/20 text-white mb-4 mx-auto inline-flex">
+        <i class="fas fa-school"></i> Para Centros
+      </div>
+      <h2 class="text-3xl md:text-4xl font-black mb-3">EDOCENTIA para<br>Colegios e Institutos</h2>
+      <p class="text-indigo-200 max-w-2xl mx-auto leading-relaxed">Una base de conocimiento sólida para combatir el agotamiento docente y fomentar la innovación en tu centro.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-white/10 border border-white/15 rounded-2xl p-6 text-center reveal reveal-delay-1 hover:bg-white/15 transition-all">
+        <div class="text-4xl mb-4">💰</div>
+        <h3 class="font-bold text-white mb-2">Ahorro de costes</h3>
+        <p class="text-indigo-200 text-sm leading-relaxed">Reduce la dependencia de licencias editoriales costosas. Materiales propios, actualizados al instante.</p>
+      </div>
+      <div class="bg-white/10 border border-white/15 rounded-2xl p-6 text-center reveal reveal-delay-2 hover:bg-white/15 transition-all">
+        <div class="text-4xl mb-4">⚡</div>
+        <h3 class="font-bold text-white mb-2">Eficiencia</h3>
+        <p class="text-indigo-200 text-sm leading-relaxed">Mantén el proyecto educativo actualizado y preparado ante cualquier imprevisto o sustitución.</p>
+      </div>
+      <div class="bg-white/10 border border-white/15 rounded-2xl p-6 text-center reveal reveal-delay-3 hover:bg-white/15 transition-all">
+        <div class="text-4xl mb-4">🔐</div>
+        <h3 class="font-bold text-white mb-2">Políticas IA seguras</h3>
+        <p class="text-indigo-200 text-sm leading-relaxed">Asegura la integridad académica involucrando a todo el equipo con un marco de trabajo seguro y ético.</p>
+      </div>
+      <div class="bg-white/10 border border-white/15 rounded-2xl p-6 text-center reveal reveal-delay-1 hover:bg-white/15 transition-all">
+        <div class="text-4xl mb-4">🌱</div>
+        <h3 class="font-bold text-white mb-2">Innovación continua</h3>
+        <p class="text-indigo-200 text-sm leading-relaxed">Forma a tu claustro en IA educativa. Reduce el agotamiento y dispara la creatividad docente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     BASE PEDAGÓGICA Y TESTIMONIOS
+═══════════════════════════════════ -->
+<section id="testimonios" class="section-dark py-20 px-6 md:px-16">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center reveal mb-14">
+      <div class="section-badge bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 mb-4 mx-auto inline-flex">
+        <i class="fas fa-award"></i> Rigor pedagógico
+      </div>
+      <h2 class="text-3xl md:text-4xl font-black mb-3">Tecnología con rigor educativo</h2>
+      <p class="text-slate-400 max-w-2xl mx-auto leading-relaxed">EDOCENTIA no es solo tecnología; nace de un entorno metodológico avalado por expertos en didáctica. Sus prompts siguen rigurosamente las guías de la <strong class="text-white">UNESCO sobre IA generativa en educación</strong> y la normativa española vigente.</p>
+    </div>
+
+    <!-- NORMATIVE LOGOS -->
+    <div class="flex flex-wrap justify-center gap-3 mb-14 reveal">
+      <div class="glass px-5 py-3 text-center rounded-xl min-w-[120px]">
+        <div class="text-2xl mb-1">🌐</div>
+        <div class="text-xs font-bold text-slate-300">UNESCO IA</div>
+      </div>
+      <div class="glass px-5 py-3 text-center rounded-xl min-w-[120px]">
+        <div class="text-2xl mb-1">📜</div>
+        <div class="text-xs font-bold text-slate-300">LOMLOE</div>
+      </div>
+      <div class="glass px-5 py-3 text-center rounded-xl min-w-[120px]">
+        <div class="text-2xl mb-1">🇪🇸</div>
+        <div class="text-xs font-bold text-slate-300">GVA · Aules</div>
+      </div>
+      <div class="glass px-5 py-3 text-center rounded-xl min-w-[120px]">
+        <div class="text-2xl mb-1">🔒</div>
+        <div class="text-xs font-bold text-slate-300">RGPD · LOPDGDD</div>
+      </div>
+      <div class="glass px-5 py-3 text-center rounded-xl min-w-[120px]">
+        <div class="text-2xl mb-1">♿</div>
+        <div class="text-xs font-bold text-slate-300">Marco DUA</div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="testimonial reveal reveal-delay-1">
+        <div class="quote-mark">"</div>
+        <p class="text-slate-300 leading-relaxed mb-5 text-sm">EDOCENTIA es como el salto a Internet en los noventa. Me ha abierto los ojos a un nuevo mundo, marcando un antes y un después en cómo doy clases y evalúo.</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold">M</div>
+          <div>
+            <div class="font-bold text-white text-sm">María G.</div>
+            <div class="text-xs text-slate-400">Profesora de Historia · IES Valencia</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal reveal-delay-2">
+        <div class="quote-mark">"</div>
+        <p class="text-slate-300 leading-relaxed mb-5 text-sm">Por fin una herramienta que entiende la normativa de la Comunitat Valenciana. Las programaciones que genera son perfectas y solo tengo que revisarlas, no crearlas desde cero.</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-pink-600 flex items-center justify-center text-white font-bold">J</div>
+          <div>
+            <div class="font-bold text-white text-sm">Jordi P.</div>
+            <div class="text-xs text-slate-400">Tutor de FP · CIPFP Mislata</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial reveal reveal-delay-3">
+        <div class="quote-mark">"</div>
+        <p class="text-slate-300 leading-relaxed mb-5 text-sm">El creador de canciones con el temario ha revolucionado mi clase de Inglés. El alumnado llega cantando el vocabulary que trabajamos. Increíble ver cómo aprenden así.</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center text-white font-bold">S</div>
+          <div>
+            <div class="font-bold text-white text-sm">Sara M.</div>
+            <div class="text-xs text-slate-400">Profesora de Inglés · CEIP Castellón</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     APPS DEL ECOSISTEMA
+═══════════════════════════════════ -->
+<section id="apps" class="py-20 px-6 md:px-16" style="background:linear-gradient(180deg,#0a0f1e,#0d1527)">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center reveal mb-12">
+      <div class="section-badge bg-violet-500/15 border border-violet-500/30 text-violet-300 mb-4 mx-auto inline-flex">
+        <i class="fas fa-th-large"></i> Ecosistema completo
+      </div>
+      <h2 class="text-3xl md:text-4xl font-black mb-3">Todo lo que necesitas en un ecosistema</h2>
+      <p class="text-slate-400 max-w-xl mx-auto">Cuatro herramientas especializadas, un solo objetivo: darte más tiempo para lo que importa de verdad.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <a href="app-ia.html" class="glass p-6 text-center cursor-pointer hover:border-indigo-500/40 group reveal reveal-delay-1" style="text-decoration:none">
+        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">🤖</div>
+        <h3 class="font-bold text-white mb-2 text-sm">App IA Interactiva</h3>
+        <p class="text-slate-400 text-xs leading-relaxed">40+ tareas automatizadas con formularios inteligentes.</p>
+        <div class="mt-3 text-indigo-400 text-xs font-bold">Abrir →</div>
+      </a>
+      <a href="app-rubricas.html" class="glass p-6 text-center cursor-pointer hover:border-pink-500/40 group reveal reveal-delay-2" style="text-decoration:none">
+        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">⭐</div>
+        <h3 class="font-bold text-white mb-2 text-sm">Rúbricas & Agentes</h3>
+        <p class="text-slate-400 text-xs leading-relaxed">Evaluación, chatbots, Vibe Coding y feedback automatizado.</p>
+        <div class="mt-3 text-pink-400 text-xs font-bold">Abrir →</div>
+      </a>
+      <a href="app-prompts.html" class="glass p-6 text-center cursor-pointer hover:border-emerald-500/40 group reveal reveal-delay-3" style="text-decoration:none">
+        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">📚</div>
+        <h3 class="font-bold text-white mb-2 text-sm">Biblioteca de Prompts</h3>
+        <p class="text-slate-400 text-xs leading-relaxed">60+ prompts listos para copiar. Sin formularios.</p>
+        <div class="mt-3 text-emerald-400 text-xs font-bold">Abrir →</div>
+      </a>
+      <a href="../CURSO IA MAYO/Modulo 2 Vibe Coding/index.html" class="glass p-6 text-center cursor-pointer hover:border-cyan-500/40 group reveal reveal-delay-1" style="text-decoration:none">
+        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">💻</div>
+        <h3 class="font-bold text-white mb-2 text-sm">Módulo 2: Vibe Coding</h3>
+        <p class="text-slate-400 text-xs leading-relaxed">Curso completo para crear apps educativas sin código.</p>
+        <div class="mt-3 text-cyan-400 text-xs font-bold">Abrir →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     CTA FINAL
+═══════════════════════════════════ -->
+<section class="py-24 px-6 md:px-16 relative overflow-hidden" style="background:radial-gradient(ellipse 80% 80% at 50% 50%,rgba(99,102,241,.25) 0%,transparent 70%),linear-gradient(180deg,#0d1527,#0a0f1e)">
+  <div class="glow-dot w-96 h-96 bg-indigo-600/30 top-0 left-1/4 opacity-40"></div>
+  <div class="max-w-3xl mx-auto text-center relative z-10 reveal">
+    <div class="text-6xl mb-6">🎓</div>
+    <h2 class="text-4xl md:text-5xl font-black mb-4">
+      Da el salto a la<br><span class="gradient-text">educación del futuro</span>
+    </h2>
+    <p class="text-slate-400 text-lg leading-relaxed mb-4 max-w-xl mx-auto">Vuelve a disfrutar de enseñar, dejando la burocracia y la planificación pesada en manos de la Inteligencia Artificial.</p>
+    <p class="text-sm text-indigo-300 font-semibold mb-10 flex items-center justify-center gap-2">
+      <i class="fas fa-star text-yellow-400 text-xs"></i>
+      Creado por Ana Hernández Iranzo con asistencia IA
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="app-ia.html" class="gradient-btn text-white font-extrabold px-12 py-5 rounded-2xl text-lg transition-all inline-flex items-center gap-3 cursor-pointer">
+        <i class="fas fa-rocket text-yellow-300 text-xl"></i> PRUÉBALO GRATIS
+      </a>
+      <a href="app-prompts.html" class="gradient-btn-outline text-white font-bold px-10 py-5 rounded-2xl text-lg transition-all inline-flex items-center gap-3 cursor-pointer">
+        <i class="fas fa-copy text-indigo-300"></i> Ver Prompts
+      </a>
+    </div>
+    <div class="flex flex-wrap justify-center gap-5 mt-10 text-xs text-slate-500 font-semibold">
+      <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-emerald-400"></i> 100% gratuito</span>
+      <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-emerald-400"></i> Sin registro</span>
+      <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-emerald-400"></i> Sin instalar nada</span>
+      <span class="flex items-center gap-1.5"><i class="fas fa-check-circle text-emerald-400"></i> RGPD compliant</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+<footer style="background:#060a14;border-top:1px solid rgba(255,255,255,.05)" class="py-12 px-6 md:px-16">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-8 mb-10">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl gradient-brand flex items-center justify-center text-white font-black">E</div>
+          <div>
+            <div class="font-black text-xl">EDOCENTIA</div>
+            <div class="text-xs text-indigo-400">by AutoDocente CV</div>
+          </div>
+        </div>
+        <p class="text-slate-500 text-sm leading-relaxed mb-3 max-w-xs">La Inteligencia Artificial diseñada por y para docentes. Automatiza la planificación, crea materiales y recupera tu tiempo.</p>
+        <p class="text-indigo-400 text-xs font-semibold flex items-center gap-1.5">
+          <i class="fas fa-star text-yellow-400 text-xs"></i>
+          Creado por Ana Hernández Iranzo con asistencia IA
+        </p>
+      </div>
+      <div>
+        <div class="font-bold text-slate-300 text-sm mb-4 uppercase tracking-wide">Herramientas</div>
+        <div class="space-y-2 text-sm text-slate-500">
+          <a href="app-ia.html" class="block hover:text-indigo-400 transition-colors">App IA Interactiva</a>
+          <a href="app-rubricas.html" class="block hover:text-indigo-400 transition-colors">Rúbricas & Agentes</a>
+          <a href="app-prompts.html" class="block hover:text-indigo-400 transition-colors">Biblioteca de Prompts</a>
+          <a href="index.html" class="block hover:text-indigo-400 transition-colors">Normativa CV</a>
+        </div>
+      </div>
+      <div>
+        <div class="font-bold text-slate-300 text-sm mb-4 uppercase tracking-wide">Formación</div>
+        <div class="space-y-2 text-sm text-slate-500">
+          <a href="../CURSO IA MAYO/Modulo 1 Fundamentos IA/index.html" class="block hover:text-indigo-400 transition-colors">Módulo 1: Fundamentos IA</a>
+          <a href="../CURSO IA MAYO/Modulo 2 Vibe Coding/index.html" class="block hover:text-indigo-400 transition-colors">Módulo 2: Vibe Coding</a>
+          <span class="block text-slate-600 cursor-default">Módulo 3: Próximamente</span>
+          <span class="block text-slate-600 cursor-default">Módulo 4: Próximamente</span>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-xs text-slate-600">
+        <strong class="text-slate-400">EDOCENTIA · AutoDocente CV</strong> · Comunitat Valenciana · Curso 2025–2026
+      </div>
+      <div class="text-xs text-slate-600 text-center">
+        Idea original y creación: <strong class="text-slate-400">Ana Hernández Iranzo</strong> · desarrollada con asistencia de IA · 🔒 Sin cookies · Cumple RGPD
+      </div>
+      <div class="flex items-center gap-3 text-xs text-slate-600">
+        <span>ESO</span><span>·</span><span>Bachillerato</span><span>·</span><span>FP</span><span>·</span><span>Primaria</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// SCROLL PROGRESS
+window.addEventListener('scroll',()=>{
+  const b=document.getElementById('scroll-bar');
+  const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  b.style.width=pct+'%';
+  // NAV
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+// REVEAL ON SCROLL
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in-view')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+console.log('%cEDOCENTIA 🎓 | Creado por Ana Hernández Iranzo con asistencia IA','color:#6366f1;font-weight:800;font-size:14px;');
+</script>
+</body>
+</html>
